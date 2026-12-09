@@ -1,125 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Personal financial guidance | Coyote Ledgers</title><meta name="description" content="CPA-led household financial analysis and monthly oversight."><link rel="canonical" href="https://www.coyoteledgers.com/personal-finances/"><style>
-    /* ====== COLOR PALETTE ====== */
-    :root{
-      --pine: #1f4d3a;
-      --rust: #8b3a2f;
-      --beige: #efe6d9;
-      --cream: #f9f5ee;
-      --ink: #222222;
-      --stone: #5a5a5a;
-      --white: #ffffff;
-      --shadow: 0 10px 25px rgba(0,0,0,.08);
-    }
-
-    /* ====== BASE ====== */
-    html,body{
-      margin:0;
-      padding:0;
-      background:var(--cream);
-      color:var(--ink);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji", sans-serif;
-    }
-    *{box-sizing:border-box}
-    section{scroll-margin-top:6rem}
-    a:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
-    img{max-width:100%;display:block}
-    a{color:var(--pine);text-decoration:none}
-    a:hover{text-decoration:underline}
-    .container{max-width:1100px;margin:auto;padding:0 1rem}
-    .btn{display:inline-block;background:var(--pine);color:var(--white);padding:.9rem 1.25rem;border-radius:.6rem;box-shadow:var(--shadow);font-weight:600}
-    .btn:hover{filter:brightness(0.95)}
-    .tag{display:inline-block;background:var(--beige);color:var(--ink);padding:.25rem .6rem;border-radius:.4rem;border:1px solid #e4dacb;font-size:.9rem}
-    .card{background:var(--white);border:1px solid #eee;border-radius:1rem;box-shadow:var(--shadow)}
-
-    /* ====== HEADER / NAV ====== */
-    header{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid #eee}
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
-    .brand{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:.5px}
-    .brand svg{width:34px;height:34px}
-    .brand span{font-family:'Permanent Marker',cursive;font-size:1.6rem}
-    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
-    nav a{padding:.5rem .6rem;border-radius:.5rem}
-    nav a:hover{background:var(--beige)}
-    .menu-toggle{display:none;background:var(--pine);color:#fff;border:none;border-radius:.5rem;padding:.5rem .7rem}
-
-    /* ====== HERO (with fixed mountain photo) ====== */
-    .hero{
-      position:relative;
-      isolation:isolate;
-      background:#0f1a17;
-      color:#fff;
-    }
-    .hero::before{
-      content:"";
-      position:absolute; inset:0;
-      background:
-        linear-gradient(180deg, rgba(10,20,17,.55), rgba(10,20,17,.75)),
-        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      opacity:1;
-      mix-blend-mode:multiply;
-      filter: contrast(1.08) saturate(.95);
-      z-index:-1;
-    }
-    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 0}
-    .hero h1{font-size:clamp(2rem, 3.5vw, 3rem);margin:.25rem 0;font-family:'Permanent Marker',cursive}
-    .hero p{font-size:1.1rem;line-height:1.6}
-    .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
-
-    /* ====== SECTIONS ====== */
-    section{padding:3.2rem 0}
-    h2.section-title{font-size:clamp(1.6rem,2.5vw,2rem);margin:0 0 1.2rem}
-    .subtle{color:var(--stone)}
-
-    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-    .service{padding:1.2rem}
-    .service h3{margin:.4rem 0 .35rem}
-    .icon{width:40px;height:40px;color:var(--pine)}
-
-    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:center}
-    .about .photo{
-      border-radius:1rem; overflow:hidden;
-      background:
-        linear-gradient(180deg, rgba(16,28,24,.35), rgba(16,28,24,.65)),
-        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
-      height: 280px;
-      box-shadow: var(--shadow);
-    }
-
-    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-    .quote p{margin:.6rem 0 0}
-
-    .areas{display:flex;flex-wrap:wrap;gap:.5rem}
-
-    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:start}
-    form label{display:block;margin:.6rem 0 .25rem}
-    input, textarea{width:100%;padding:.75rem;border-radius:.6rem;border:1px solid #ddd;background:#fff}
-    textarea{min-height:130px}
-    .fine{font-size:.9rem;color:var(--stone)}
-
-    footer{background:var(--pine);color:#fff;padding:2rem 0;margin-top:2rem}
-    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem}
-    footer a{color:#fff}
-
-    details{border:1px solid #e8e1d6;border-radius:.75rem;background:#fff;padding:.85rem 1rem}
-    details + details{margin-top:.6rem}
-    details summary{font-weight:700;cursor:pointer;list-style:none}
-    details[open]{box-shadow:var(--shadow)}
-    details p{margin:.6rem 0 0}
-
-    /* ====== RESPONSIVE ====== */
-    @media (max-width: 900px){
-      .hero-inner, .about, .contact-grid{grid-template-columns:1fr}
-      .services{grid-template-columns:1fr 1fr}
-      .testimonials{grid-template-columns:1fr 1fr}
-      .nav{flex-wrap:wrap}
-      nav{width:100%}
-      nav ul{display:none}
-      nav ul.is-open{display:flex;flex-wrap:wrap;padding:1rem 0}
-      .menu-toggle{display:inline-block}
-    }
-    @media (max-width: 560px){
-      .services{grid-template-columns:1fr}
-      .testimonials{grid-template-columns:1fr}
-      .footer-grid{grid-template-columns:1fr}
-    }
-  </style><style>.lead{max-width:740px;font-size:1.12rem;line-height:1.65}.intro{padding:3rem 0 1rem}.routes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.route{display:block;padding:1.4rem;color:var(--ink)}.route:hover{border-color:var(--pine);text-decoration:none}.route h2{color:var(--pine);margin:0 0 .4rem;font-size:1.3rem}.route p{margin:0 0 .8rem}.route strong{color:var(--pine)}.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.package{padding:1.4rem;display:flex;flex-direction:column}.package h2{margin:.2rem 0}.price{font-size:1.65rem;font-weight:750;color:var(--pine)}.package li{margin:.5rem 0}.package .btn{margin-top:auto;align-self:flex-start}.package ul{padding-left:1.2rem}.eyebrow{color:var(--pine);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.brand span{font-family:system-ui;font-size:1.25rem}.navlinks{display:flex;gap:1rem;flex-wrap:wrap}footer .fine{color:#eee}@media(max-width:650px){.routes{grid-template-columns:1fr}.intro{padding-top:2rem}.navlinks{font-size:.88rem;gap:.65rem}.nav{gap:.6rem}}</style></head><body><header><div class="container nav"><a class="brand" href="/"><span>Coyote Ledgers</span></a><div class="navlinks"><a href="/">Services</a><a href="/#about">About</a><a href="/#contact">Contact</a></div></div></header><main><section class="container intro"><a href="/">← All services</a><p class="eyebrow">Work directly with a CPA</p><h1>Personal financial guidance</h1><p class="lead">Make confident decisions about your money without spending hours building spreadsheets or figuring everything out yourself.</p></section><section class="container" style="padding-top:1rem"><div class="packages"><article class="card package"><h2>Financial Clarity</h2><div class="price">$395 one time</div><p>A focused analysis of one major financial decision.</p><ul><li>Secure intake and review of income, expenses, debts and cash reserves</li><li>Up to three scenarios for one decision, such as a home purchase or career change</li><li>Written comparison, assumptions, cash-flow impact and CPA-reviewed next steps</li><li>One round of follow-up questions within 14 days</li></ul><p class="fine">One household and one decision; additional scenarios quoted separately.</p><a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Financial%20Clarity">Request this package</a></article><article class="card package"><h2>Household Financial Roadmap</h2><div class="price">$795 one time</div><p>A comprehensive picture of your household finances and a practical plan for the next five years.</p><ul><li>Review of household cash flow, debt, assets and savings</li><li>Goal-based budget and emergency reserve analysis</li><li>Five-year cash-flow and net worth scenarios</li><li>Prioritized action plan and one 30-minute review</li></ul><p class="fine">One household; investment, insurance product and legal advice excluded.</p><a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Household%20Financial%20Roadmap">Request this package</a></article><article class="card package"><h2>Your Personal CPA</h2><div class="price">$149/month</div><p>Ongoing oversight for households that want someone else to keep track of the numbers.</p><ul><li>Monthly review of connected or supplied financial records</li><li>Spending, savings and net worth summary</li><li>Progress toward up to three financial goals</li><li>CPA-reviewed observations and action items</li><li>One brief asynchronous question per month</li></ul><p class="fine">Initial setup $199; client supplies records or approved account access. No bill payment, transaction execution, tax filing or unlimited consulting.</p><a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Your%20Personal%20CPA">Request this package</a></article></div><p class="fine">Services cover household accounting, budgeting and financial modeling; no securities recommendations, portfolio management, insurance sales, mortgage brokerage or legal advice. Prices are starting fees subject to written scope.</p></section><section class="container" style="padding-top:0"><h2>How it works</h2><p>Tell me what you need. We'll confirm fit, scope and fees in writing, then share records securely. I review the analysis and deliver the agreed work with clear next steps. No recurring commitment unless you select a recurring package.</p></section></main><footer><div class="container"><strong>Coyote Ledgers · Sahara Carter, CPA</strong><p>Independent CPA services online throughout California.</p><a href="/">All services</a> · <a href="/#wisp">Information security</a> · <a href="mailto:sahara@coyoteledgers.com">Contact</a><p class="fine">Please do not send sensitive financial documents by email. Secure intake instructions are provided after inquiry.</p></div></footer></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Household financial analysis and budgeting in California | Coyote Ledgers</title>
+<meta name="description" content="Get a CPA-reviewed plan for what comes in, what goes out and what you can afford next.">
+<link rel="canonical" href="https://www.coyoteledgers.com/personal-finances/">
+<meta property="og:title" content="Household financial analysis and budgeting in California | Coyote Ledgers">
+<meta property="og:description" content="Get a CPA-reviewed plan for what comes in, what goes out and what you can afford next."><meta property="og:url" content="https://www.coyoteledgers.com/personal-finances/">
+<link rel="stylesheet" href="/advisory-assets/advisory.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18572087167"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', 'AW-18572087167', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
+</head>
+<body class="advisory-page">
+<header class="ad-header"><div class="ad-shell"><a class="ad-brand" href="/">Coyote Ledgers</a><nav class="ad-nav" aria-label="Services"><a href="/personal-finances/">Personal</a><a href="/business-finances/">Business</a><a href="/tax-resolution/">Tax notices</a><a href="/tax/">Tax prep</a></nav></div></header>
+<main class="ad-shell" id="main">
+<section class="ad-hero"><span class="ad-kicker">Sahara Carter, CPA · Online across California</span><h1>Make room in your budget for what matters</h1><p class="ad-lead">Get a CPA-reviewed plan for what comes in, what goes out and what you can afford next.</p><div class="ad-actions"><a class="ad-button" href="mailto:sahara@coyoteledgers.com?subject=Household%20Cash%20Flow%20Review&amp;body=Hi%20Sahara%2C%20I%27d%20like%20to%20ask%20about%20this%20service.%20My%20goal%20and%20timing%20are%3A">Ask Sahara about this service</a></div><p class="ad-fine">Please keep financial records out of email. I’ll share secure intake instructions.</p></section>
+<section class="ad-section "><h2>Packages</h2><div class="ad-grid"><article class="ad-card"><h3>Home Purchase Stress Test</h3><p class="ad-price">$695</p><p>Get a written ownership budget, the cash you’ll need at closing and two scenarios to test what happens when costs rise or income falls. <a href="/home-affordability/">See the home purchase service</a>.</p></article><article class="ad-card"><h3>Household Cash Flow Review</h3><p class="ad-price">$595</p><p>I’ll review your recent spending, set aside irregular bills in a 12-month plan and show how much is available for your goals.</p></article><article class="ad-card"><h3>Monarch Setup &amp; Handoff</h3><p class="ad-price">$395</p><p>I’ll help you set up one household with up to 10 eligible account connections. We’ll review 90 days of categories, then I’ll hand back a budget, goals and a list of any feed gaps. <a href="/monarch-money-setup/">See Monarch setup</a>.</p></article><article class="ad-card"><h3>Monthly Household Review</h3><p class="ad-price">$225 / month</p><p>After a baseline or setup, get a monthly spending and goals report with one written clarification round.</p></article></div></section><section class="ad-section "><h2>Sample from a fictional engagement</h2><div class="ad-example"><p>One household brings home $14,500 a month. After $12,300 in regular spending and $1,400 set aside for irregular bills, $800 remains for new goals. The report shows where the $1,400 goes and which months are tight.</p></div></section><section class="ad-section "><h2>How we’ll work together</h2><p>Tell me what you want to figure out. After we agree on the scope and fee, I’ll ask for recent statements, pay and your goals through a secure portal. Most reviews are delivered within five business days of complete intake. I work directly with you, and we can handle questions in writing.</p></section><section class="ad-section "><h2>Questions you might have</h2><details><summary>Can you help with a single decision?</summary><p>Yes. We can focus on a home purchase, a change in household income or getting your cash flow organized.</p></details><details><summary>Will you recommend investments or apply for a mortgage for me?</summary><p>These packages cover cash flow and financial scenarios. Investment recommendations, mortgage brokerage, tax filing and money movement require separate services or providers.</p></details></section>
+</main>
+<footer class="ad-footer"><div class="ad-shell"><span>Coyote Ledgers · Sahara Carter, CPA</span><nav class="ad-nav" aria-label="Contact"><a href="/#about">Meet Sahara</a><a href="/#existing-clients">Client portal</a><a href="/#interest">Contact</a></nav></div></footer>
+</body></html>
