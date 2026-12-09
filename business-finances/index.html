@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Small business financial management | Coyote Ledgers</title><meta name="description" content="CPA-led financial oversight and controller services."><link rel="canonical" href="https://www.coyoteledgers.com/business-finances/"><style>
+    /* ====== COLOR PALETTE ====== */
+    :root{
+      --pine: #1f4d3a;
+      --rust: #8b3a2f;
+      --beige: #efe6d9;
+      --cream: #f9f5ee;
+      --ink: #222222;
+      --stone: #5a5a5a;
+      --white: #ffffff;
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+
+    /* ====== BASE ====== */
+    html,body{
+      margin:0;
+      padding:0;
+      background:var(--cream);
+      color:var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji", sans-serif;
+    }
+    *{box-sizing:border-box}
+    section{scroll-margin-top:6rem}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+    img{max-width:100%;display:block}
+    a{color:var(--pine);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:auto;padding:0 1rem}
+    .btn{display:inline-block;background:var(--pine);color:var(--white);padding:.9rem 1.25rem;border-radius:.6rem;box-shadow:var(--shadow);font-weight:600}
+    .btn:hover{filter:brightness(0.95)}
+    .tag{display:inline-block;background:var(--beige);color:var(--ink);padding:.25rem .6rem;border-radius:.4rem;border:1px solid #e4dacb;font-size:.9rem}
+    .card{background:var(--white);border:1px solid #eee;border-radius:1rem;box-shadow:var(--shadow)}
+
+    /* ====== HEADER / NAV ====== */
+    header{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid #eee}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:.5px}
+    .brand svg{width:34px;height:34px}
+    .brand span{font-family:'Permanent Marker',cursive;font-size:1.6rem}
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    nav a{padding:.5rem .6rem;border-radius:.5rem}
+    nav a:hover{background:var(--beige)}
+    .menu-toggle{display:none;background:var(--pine);color:#fff;border:none;border-radius:.5rem;padding:.5rem .7rem}
+
+    /* ====== HERO (with fixed mountain photo) ====== */
+    .hero{
+      position:relative;
+      isolation:isolate;
+      background:#0f1a17;
+      color:#fff;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(10,20,17,.55), rgba(10,20,17,.75)),
+        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      opacity:1;
+      mix-blend-mode:multiply;
+      filter: contrast(1.08) saturate(.95);
+      z-index:-1;
+    }
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 0}
+    .hero h1{font-size:clamp(2rem, 3.5vw, 3rem);margin:.25rem 0;font-family:'Permanent Marker',cursive}
+    .hero p{font-size:1.1rem;line-height:1.6}
+    .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+
+    /* ====== SECTIONS ====== */
+    section{padding:3.2rem 0}
+    h2.section-title{font-size:clamp(1.6rem,2.5vw,2rem);margin:0 0 1.2rem}
+    .subtle{color:var(--stone)}
+
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .service{padding:1.2rem}
+    .service h3{margin:.4rem 0 .35rem}
+    .icon{width:40px;height:40px;color:var(--pine)}
+
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:center}
+    .about .photo{
+      border-radius:1rem; overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(16,28,24,.35), rgba(16,28,24,.65)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      height: 280px;
+      box-shadow: var(--shadow);
+    }
+
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .quote p{margin:.6rem 0 0}
+
+    .areas{display:flex;flex-wrap:wrap;gap:.5rem}
+
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:start}
+    form label{display:block;margin:.6rem 0 .25rem}
+    input, textarea{width:100%;padding:.75rem;border-radius:.6rem;border:1px solid #ddd;background:#fff}
+    textarea{min-height:130px}
+    .fine{font-size:.9rem;color:var(--stone)}
+
+    footer{background:var(--pine);color:#fff;padding:2rem 0;margin-top:2rem}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem}
+    footer a{color:#fff}
+
+    details{border:1px solid #e8e1d6;border-radius:.75rem;background:#fff;padding:.85rem 1rem}
+    details + details{margin-top:.6rem}
+    details summary{font-weight:700;cursor:pointer;list-style:none}
+    details[open]{box-shadow:var(--shadow)}
+    details p{margin:.6rem 0 0}
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 900px){
+      .hero-inner, .about, .contact-grid{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr 1fr}
+      .testimonials{grid-template-columns:1fr 1fr}
+      .nav{flex-wrap:wrap}
+      nav{width:100%}
+      nav ul{display:none}
+      nav ul.is-open{display:flex;flex-wrap:wrap;padding:1rem 0}
+      .menu-toggle{display:inline-block}
+    }
+    @media (max-width: 560px){
+      .services{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+  </style><style>.lead{max-width:740px;font-size:1.12rem;line-height:1.65}.intro{padding:3rem 0 1rem}.routes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.route{display:block;padding:1.4rem;color:var(--ink)}.route:hover{border-color:var(--pine);text-decoration:none}.route h2{color:var(--pine);margin:0 0 .4rem;font-size:1.3rem}.route p{margin:0 0 .8rem}.route strong{color:var(--pine)}.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.package{padding:1.4rem;display:flex;flex-direction:column}.package h2{margin:.2rem 0}.price{font-size:1.65rem;font-weight:750;color:var(--pine)}.package li{margin:.5rem 0}.package .btn{margin-top:auto;align-self:flex-start}.package ul{padding-left:1.2rem}.eyebrow{color:var(--pine);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.brand span{font-family:system-ui;font-size:1.25rem}.navlinks{display:flex;gap:1rem;flex-wrap:wrap}footer .fine{color:#eee}@media(max-width:650px){.routes{grid-template-columns:1fr}.intro{padding-top:2rem}.navlinks{font-size:.88rem;gap:.65rem}.nav{gap:.6rem}}</style></head><body><header><div class="container nav"><a class="brand" href="/"><span>Coyote Ledgers</span></a><div class="navlinks"><a href="/">Services</a><a href="/#about">About</a><a href="/#contact">Contact</a></div></div></header><main><section class="container intro"><a href="/">← All services</a><p class="eyebrow">Work directly with a CPA</p><h1>Small business financial management</h1><p class="lead">Know what your business is earning, where cash is going and what you can afford to do next. Get CPA-reviewed financial insight without hiring a full-time finance department.</p></section><section class="container" style="padding-top:1rem"><div class="packages"><article class="card package"><h2>Business Financial Review</h2><div class="price">$495 one time</div><p>A financial health check for a business with current books.</p><ul><li>Review of up to 12 months of available financial statements</li><li>Profitability, cash flow and expense analysis</li><li>Key risks and opportunities</li><li>Written action plan and one follow-up</li></ul><p class="fine">One entity; bookkeeping cleanup and tax returns excluded.</p><a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Business%20Financial%20Review">Request this package</a></article><article class="card package"><h2>Monthly Financial Oversight</h2><div class="price">$595/month</div><p>A recurring review for owners who need financial visibility.</p><ul><li>Monthly review of client-maintained books</li><li>Profit and loss, balance sheet and cash-flow review</li><li>Budget versus actual and key performance indicators</li><li>CPA-reviewed monthly report and prioritized actions</li><li>One 30-minute review per month</li></ul><p class="fine">One entity with current reconciled books; bookkeeping, payroll, tax returns and payment execution excluded.</p><a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Monthly%20Financial%20Oversight">Request this package</a></article><article class="card package"><h2>Fractional Controller</h2><div class="price">From $1,250/month</div><p>Deeper financial oversight for growing businesses.</p><ul><li>Everything in Monthly Financial Oversight</li><li>Rolling cash-flow forecast and quarterly scenario modeling</li><li>Review of month-end close and accounting controls</li><li>Hiring, pricing or expansion financial analysis</li><li>Up to two 30-minute reviews monthly</li></ul><p class="fine">Custom scope based on complexity; no audit, assurance, payroll processing or authorization of transactions.</p><a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Fractional%20Controller">Request this package</a></article></div><p class="fine">Management reporting is based on supplied records and does not constitute an audit, review engagement or assurance opinion. Final fees and scope confirmed before work begins.</p></section><section class="container" style="padding-top:0"><h2>How it works</h2><p>Tell me what you need. We'll confirm fit, scope and fees in writing, then share records securely. I review the analysis and deliver the agreed work with clear next steps. No recurring commitment unless you select a recurring package.</p></section></main><footer><div class="container"><strong>Coyote Ledgers · Sahara Carter, CPA</strong><p>Independent CPA services online throughout California.</p><a href="/">All services</a> · <a href="/#wisp">Information security</a> · <a href="mailto:sahara@coyoteledgers.com">Contact</a><p class="fine">Please do not send sensitive financial documents by email. Secure intake instructions are provided after inquiry.</p></div></footer></body></html>
