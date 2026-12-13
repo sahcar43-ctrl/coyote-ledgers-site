@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly bookkeeping &amp; tax advisory | Coyote Ledgers</title>
+<meta name="description" content="Year-round CPA bookkeeping, quarterly tax planning and practice financial guidance for self-employed professionals in California.">
+<link rel="canonical" href="https://www.coyoteledgers.com/monthly-advisory/">
+<style>
+    /* ====== COLOR PALETTE ====== */
+    :root{
+      --pine: #1f4d3a;
+      --rust: #8b3a2f;
+      --beige: #efe6d9;
+      --cream: #f9f5ee;
+      --ink: #222222;
+      --stone: #5a5a5a;
+      --white: #ffffff;
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+    }
+
+    /* ====== BASE ====== */
+    html,body{
+      margin:0;
+      padding:0;
+      background:var(--cream);
+      color:var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji", sans-serif;
+    }
+    *{box-sizing:border-box}
+    section{scroll-margin-top:6rem}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+    img{max-width:100%;display:block}
+    a{color:var(--pine);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:auto;padding:0 1rem}
+    .btn{display:inline-block;background:var(--pine);color:var(--white);padding:.9rem 1.25rem;border-radius:.6rem;box-shadow:var(--shadow);font-weight:600}
+    .btn:hover{filter:brightness(0.95)}
+    .tag{display:inline-block;background:var(--beige);color:var(--ink);padding:.25rem .6rem;border-radius:.4rem;border:1px solid #e4dacb;font-size:.9rem}
+    .card{background:var(--white);border:1px solid #eee;border-radius:1rem;box-shadow:var(--shadow)}
+
+    /* ====== HEADER / NAV ====== */
+    header{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid #eee}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:.5px}
+    .brand svg{width:34px;height:34px}
+    .brand span{font-family:'Permanent Marker',cursive;font-size:1.6rem}
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    nav a{padding:.5rem .6rem;border-radius:.5rem}
+    nav a:hover{background:var(--beige)}
+    .menu-toggle{display:none;background:var(--pine);color:#fff;border:none;border-radius:.5rem;padding:.5rem .7rem}
+
+    /* ====== HERO (with fixed mountain photo) ====== */
+    .hero{
+      position:relative;
+      isolation:isolate;
+      background:#0f1a17;
+      color:#fff;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(10,20,17,.55), rgba(10,20,17,.75)),
+        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      opacity:1;
+      mix-blend-mode:multiply;
+      filter: contrast(1.08) saturate(.95);
+      z-index:-1;
+    }
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 0}
+    .hero h1{font-size:clamp(2rem, 3.5vw, 3rem);margin:.25rem 0;font-family:'Permanent Marker',cursive}
+    .hero p{font-size:1.1rem;line-height:1.6}
+    .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+
+    /* ====== SECTIONS ====== */
+    section{padding:3.2rem 0}
+    h2.section-title{font-size:clamp(1.6rem,2.5vw,2rem);margin:0 0 1.2rem}
+    .subtle{color:var(--stone)}
+
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .service{padding:1.2rem}
+    .service h3{margin:.4rem 0 .35rem}
+    .icon{width:40px;height:40px;color:var(--pine)}
+
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:center}
+    .about .photo{
+      border-radius:1rem; overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(16,28,24,.35), rgba(16,28,24,.65)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      height: 280px;
+      box-shadow: var(--shadow);
+    }
+
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .quote p{margin:.6rem 0 0}
+
+    .areas{display:flex;flex-wrap:wrap;gap:.5rem}
+
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:start}
+    form label{display:block;margin:.6rem 0 .25rem}
+    input, textarea{width:100%;padding:.75rem;border-radius:.6rem;border:1px solid #ddd;background:#fff}
+    textarea{min-height:130px}
+    .fine{font-size:.9rem;color:var(--stone)}
+
+    footer{background:var(--pine);color:#fff;padding:2rem 0;margin-top:2rem}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem}
+    footer a{color:#fff}
+
+    details{border:1px solid #e8e1d6;border-radius:.75rem;background:#fff;padding:.85rem 1rem}
+    details + details{margin-top:.6rem}
+    details summary{font-weight:700;cursor:pointer;list-style:none}
+    details[open]{box-shadow:var(--shadow)}
+    details p{margin:.6rem 0 0}
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 900px){
+      .hero-inner, .about, .contact-grid{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr 1fr}
+      .testimonials{grid-template-columns:1fr 1fr}
+      .nav{flex-wrap:wrap}
+      nav{width:100%}
+      nav ul{display:none}
+      nav ul.is-open{display:flex;flex-wrap:wrap;padding:1rem 0}
+      .menu-toggle{display:inline-block}
+    }
+    @media (max-width: 560px){
+      .services{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+  </style><style>.lead{max-width:740px;font-size:1.12rem;line-height:1.65}.intro{padding:3rem 0 1rem}.routes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.route{display:block;padding:1.4rem;color:var(--ink)}.route:hover{border-color:var(--pine);text-decoration:none}.route h2{color:var(--pine);margin:0 0 .4rem;font-size:1.3rem}.route p{margin:0 0 .8rem}.route strong{color:var(--pine)}.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.package{padding:1.4rem;display:flex;flex-direction:column}.package h2{margin:.2rem 0}.price{font-size:1.65rem;font-weight:750;color:var(--pine)}.package li{margin:.5rem 0}.package .btn{margin-top:auto;align-self:flex-start}.package ul{padding-left:1.2rem}.eyebrow{color:var(--pine);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.brand span{font-family:system-ui;font-size:1.25rem}.navlinks{display:flex;gap:1rem;flex-wrap:wrap}footer .fine{color:#eee}@media(max-width:650px){.routes{grid-template-columns:1fr}.intro{padding-top:2rem}.navlinks{font-size:.88rem;gap:.65rem}.nav{gap:.6rem}}</style>
+<style>
+.advisory-hero{padding:3.4rem 0 1.8rem}.advisory-hero h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.12;max-width:850px;margin:.5rem 0 1rem}.advisory-hero .lead{margin-bottom:1.5rem}.advisory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.package{padding:clamp(1.2rem,3vw,2rem)}.package h3{font-size:1.02rem;color:var(--pine);margin:1.1rem 0 .2rem}.package ul{margin:.3rem 0 .8rem;line-height:1.5}.package .price{margin:.5rem 0}.package .fine{margin-top:auto;padding-top:.8rem}.package .btn{margin-top:.5rem}.question-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.question{padding:1.2rem}.question h3{margin:0 0 .5rem;color:var(--pine);font-size:1.1rem}.question p{line-height:1.55;margin:0}.scope{line-height:1.65}.intro-note{max-width:760px}.cta-panel{padding:1.5rem;background:var(--beige);border-radius:1rem}.cta-panel h2{margin-top:0}@media(max-width:720px){.advisory-grid,.question-grid{grid-template-columns:1fr}.advisory-hero{padding:2.2rem 0 1rem}}
+</style></head><body>
+<header><div class="container nav"><a class="brand" href="/"><span>Coyote Ledgers</span></a><div class="navlinks"><a href="/">Services</a><a href="/#about">About</a><a href="/#contact">Contact</a></div></div></header>
+<main>
+<section class="container advisory-hero"><a href="/business-finances/">← Business financial services</a>
+<p class="eyebrow">Year-round support · Work directly with a CPA</p>
+<h1>Run your practice.<br>Know where your money is going.</h1>
+<p class="lead">Monthly bookkeeping, proactive tax planning and practical financial guidance for independent therapists, consultants and other self-employed professionals. Make decisions about your income, workload and future with a clearer picture of your finances.</p>
+<a class="btn" href="#packages">Explore monthly packages</a></section>
+<section class="container" id="packages" style="padding-top:1rem">
+<h2 class="section-title">Monthly advisory packages</h2>
+<p class="subtle intro-note">Choose the level of support that fits your practice and personal financial goals. Both packages include direct CPA review and quarterly planning.</p>
+<div class="advisory-grid">
+<article class="card package">
+<h2>Business &amp; Tax Advisory</h2><div class="price">From $350/month</div>
+<p>For independent practice owners who want organized books, predictable tax payments and a financial plan for the year ahead.</p>
+<h3>Every month</h3><ul><li>Bookkeeping, transaction categorization and account reconciliations for one practice</li><li>Monthly profit and loss statement and financial summary</li><li>Tax reserve guidance, business cash flow and owner draw monitoring</li></ul>
+<h3>Every quarter</h3><ul><li>Federal and California tax projections and estimated payment calculations</li><li>Retirement contribution planning and year-to-date progress</li><li>Practice revenue, caseload and time-off planning</li><li>High-level rental property cash flow and tax considerations, using supplied records</li><li>One 30-minute planning meeting</li></ul>
+<h3>Annual planning</h3><ul><li>Business entity and S-corp feasibility review, where applicable</li><li>Year-end tax planning and tax-ready practice financial statements</li></ul>
+<p class="fine">Starting fee assumes one straightforward practice with current books and a manageable transaction volume. Final scope confirmed before engagement.</p>
+<a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Business%20%26%20Tax%20Advisory">Request this package</a></article>
+<article class="card package">
+<h2>Business &amp; Financial Advisory</h2><div class="price">From $650/month</div>
+<p>For practice owners who want their business, household cash flow, rental properties and long-term goals considered together.</p>
+<h3>Everything in Business &amp; Tax Advisory, plus</h3><ul><li>Monthly household cash flow and savings progress review</li><li>Rental property performance and cash reserve analysis from supplied records</li><li>Retirement savings projections and contribution scenarios</li><li>Planning for major purchases and changes in household income</li><li>More detailed practice workload, pricing and vacation scenarios</li><li>Healthcare premium and income-related tax planning, when relevant</li><li>Quarterly 60-minute strategy meeting instead of the 30-minute meeting</li><li>Brief follow-up questions related to the agreed scope between meetings</li></ul>
+<p class="fine">Scope depends on the number of accounts, properties and complexity. Household and rental oversight does not include full separate bookkeeping unless agreed in writing.</p>
+<a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Business%20%26%20Financial%20Advisory">Request this package</a></article>
+</div></section>
+<section class="container" style="padding-top:0">
+<h2 class="section-title">Make decisions before tax season</h2>
+<div class="question-grid">
+<article class="card question"><h3>How much do I need to work?</h3><p>Model weekly appointments, collected revenue, expenses and time off to understand the income your practice can support.</p></article>
+<article class="card question"><h3>What can I afford to save?</h3><p>Coordinate cash reserves, estimated taxes, retirement contributions and owner draws so your goals fit your actual cash flow.</p></article>
+<article class="card question"><h3>How do my finances fit together?</h3><p>Consider how practice income, rental income and household expenses affect tax planning and major financial decisions.</p></article>
+</div></section>
+<section class="container scope" style="padding-top:0"><h2 class="section-title">What to expect</h2>
+<p>We start by reviewing your current bookkeeping, goals and financial situation. We'll agree on the scope, software and monthly fee in writing. Each month, you receive an updated financial picture; each quarter, we use it to plan ahead.</p>
+<p><strong>Separate services:</strong> Annual tax return preparation, prior-period bookkeeping cleanup, payroll processing, entity formation and election filings, additional entities, and separate rental property bookkeeping are quoted separately. Software fees may apply and are disclosed before engagement.</p>
+<p class="fine">Services are limited to accounting, tax planning and cash-flow analysis. They do not include investment management, recommendations to buy or sell securities, insurance placement, or audit or assurance services. Please do not provide patient-identifying information or clinical records. Financial documents are exchanged through approved secure channels.</p>
+<div class="cta-panel"><h2>Not sure which package fits?</h2><p>Tell me a little about your practice and what you're working toward. We can figure out what level of support makes sense for you.</p><a class="btn" href="mailto:sahara@coyoteledgers.com?subject=Coyote%20Ledgers%20inquiry%3A%20Monthly%20advisory%20consultation">Let's talk</a></div>
+</section></main>
+<footer><div class="container"><strong>Coyote Ledgers · Sahara Carter, CPA</strong><p>Independent CPA services online throughout California.</p><a href="/">All services</a> · <a href="/#wisp">Information security</a> · <a href="mailto:sahara@coyoteledgers.com">Contact</a><p class="fine">Please do not send sensitive financial documents by email. Secure intake instructions are provided after inquiry.</p></div></footer></body></html>
